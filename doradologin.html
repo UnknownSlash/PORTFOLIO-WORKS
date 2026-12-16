@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <title>Login</title> 
+    </head>
+    <body>
+        <h1>Login</h1>
+        <hr>
+        <form>
+            <label for="username">Username: </label><br>
+            <input type="text" id="username" placeholder="Input here:"><br><br>
+            <label for="password">Password: </label><br>
+            <input type="text" id="password" placeholder="Input here:"><br><br>
+            <input type="button" id="loginBtn" value="Login" onclick='login()'><br><br>
+
+            <label>Display Text: </label>
+            <p id="display">--</p>
+        </form>
+    
+    <script>
+        let fixedattempts = 3;
+
+        function login()  {
+            const USER = document.getElementById("username").value;
+            const PASS = document.getElementById("password").value;
+            const DISPLAY = document.getElementById("display");
+
+            if (USER == "dorado2006" && PASS == "foreverYOUNG") {
+                window.location.href = "doradoportfolio.html";
+            } else {
+                fixedattempts--;
+            
+            
+               if (fixedattempts <= 0) {
+                DISPLAY.textContent="Three attempts used. Please reload the website.";
+                loginBtn.disabled=true;
+                } else {
+                DISPLAY.textContent="Incorrect credentials. Attempts left: " + fixedattempts;
+              }
+            }
+        }
+    </script>
+    </body>
+</html>
